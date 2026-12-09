@@ -15,8 +15,8 @@ npm run smoke       # boots main.js as the host does; sweeps a real unit if one 
 | | |
 |---|---|
 | Model | **WSUB1G+ only.** The plugin asks each unit what it is; any other RF Explorer is recognised, logged and left alone. |
-| Firmware | Developed and measured on **03.39**. Other versions are not refused, and have not been run. |
-| Platform | **macOS on Apple silicon.** That is all the manifest declares, so SoundBase Desktop will not install it elsewhere. |
+| Firmware | Developed and measured on **03.39**; also run on **03.45** (Windows). Other versions are not refused, and have not been run. |
+| Platform | **macOS on Apple silicon** and **Windows x64**. That is all the manifest declares, so SoundBase Desktop will not install it elsewhere. |
 
 The model is locked on purpose. The things that had to be measured on a real
 unit are the things that differ between models: which DSP modes return valid
@@ -31,7 +31,8 @@ Plug the unit in and switch it on. It appears in SoundBase's device picker as
 
 - The unit's baud rate must be **500 kbps** (its default; *Config menu*).
 - The unit's USB bridge is a Silicon Labs CP210x. Recent macOS has the driver
-  built in. Where it is missing, install
+  built in, and Windows normally fetches it through Windows Update; the unit
+  then shows as a `COMn` port in Device Manager. Where it is missing, install
   [Silicon Labs' VCP driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
   yourself: the plugin ships no drivers and no vendor software, only its own
   code and the npm packages it runs on.
@@ -54,6 +55,7 @@ To run a working copy in SoundBase Desktop, quit the app, then start it with
 | Points | 112 – 65 528 |
 | RBW | Chosen by the unit from the point spacing; not settable. Reported as the resolved value. |
 | Amplitude | 0.5 dB steps — the resolution of the unit's protocol |
+| Floor | With the input stage on Direct, nothing reads below about −116 dBm: weaker readings come back as a flat floor. The floor's level differs by a few dB from one frequency block to the next (−116, −114, −113.5, −112.5 dBm in one 470–870 MHz sweep at 4096 points), and rises further next to a strong carrier. That flat line is the unit's, not the plugin's. The LNA moves it 25 dB lower, at the risk of overload. |
 | Sweep time | About 2.2 ms per point at spacings of 80 kHz and up, rising to about 5 ms per point below 15 kHz |
 
 **Point count is the one control over both speed and resolution.** For
@@ -106,9 +108,9 @@ with `curl` on a machine with no RF Explorer.
   for the WSUB1G+.
 - **A minimum firmware check.** An older WSUB1G+ firmware is accepted as it
   is, and may not take the large point counts.
-- **Windows and Intel macOS.** Nothing here is platform-specific, but the
-  plugin has only been run on Apple silicon, so that is all `platforms`
-  declares.
+- **Intel macOS and Windows on ARM.** Nothing here is platform-specific, but
+  the plugin has only been run on Apple silicon and Windows x64, so that is
+  all `platforms` declares.
 - **Overload warnings.** The LNA overloads easily and the plugin does not yet
   say so.
 

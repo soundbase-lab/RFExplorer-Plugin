@@ -19,11 +19,19 @@ parents can be given at once.
 SB_PLUGIN_DIRS="$HOME/CODE" open -a "SoundBase Desktop"
 ```
 
+```powershell
+# Windows (PowerShell) — the plugin is $HOME\CODE\my-plugin
+$env:SB_PLUGIN_DIRS = "$HOME\CODE"; & "$env:LOCALAPPDATA\SoundBasePro\current\SoundBase Desktop.exe"
+```
+
 Point it at the *parent* of your plugin folder, not at the plugin folder
 itself: each direct child with a `soundbase-plugin.json` is one plugin.
 
-Quit SoundBase Desktop before running this. `open -a` hands the variable to a
-newly started app, not to one that is already running.
+Quit SoundBase Desktop before running this, tray icon included on Windows.
+The variable reaches a newly started app, not one that is already running.
+
+On Windows the plugin's log is also written to disk, at
+`%APPDATA%\SoundBase Desktop\pluginLogs\<id>.log`.
 
 **The dependencies have to be there.** SoundBase runs `main.js` as-is; it does
 not install anything. A folder without `node_modules/@soundbase/plugin-shell`
